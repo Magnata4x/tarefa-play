@@ -19,6 +19,7 @@ export type Database = {
           advertiser_id: string
           saldo: number
         }
+        ComputedFields: never
         Insert: {
           advertiser_id: string
           saldo?: number
@@ -37,6 +38,7 @@ export type Database = {
           detalhes: Json | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           acao: string
           actor_id?: string | null
@@ -76,6 +78,7 @@ export type Database = {
           url_alvo: string
           vagas_restantes: number
         }
+        ComputedFields: never
         Insert: {
           advertiser_id: string
           created_at?: string
@@ -136,6 +139,7 @@ export type Database = {
           score_auto_aprovacao: number
           score_revisao: number
         }
+        ComputedFields: never
         Insert: {
           comissao_pct?: number
           dias_conta_nova?: number
@@ -183,6 +187,7 @@ export type Database = {
           ultimo_dia_ativo: string | null
           xp: number
         }
+        ComputedFields: never
         Insert: {
           aceite_termos_em?: string | null
           avatar_url?: string | null
@@ -229,6 +234,7 @@ export type Database = {
           referred_id: string
           referrer_id: string
         }
+        ComputedFields: never
         Insert: {
           bonus_pago?: boolean
           created_at?: string
@@ -254,6 +260,7 @@ export type Database = {
           reporter_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id?: string | null
           created_at?: string
@@ -281,6 +288,7 @@ export type Database = {
           user_id: string
           verificada: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           handle: string
@@ -307,6 +315,7 @@ export type Database = {
           started_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           id?: string
@@ -347,6 +356,7 @@ export type Database = {
           user_id: string
           valor: number
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           comentario_texto?: string | null
@@ -393,6 +403,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -417,6 +428,7 @@ export type Database = {
           user_id: string
           valor: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           descricao?: string | null
@@ -448,6 +460,7 @@ export type Database = {
           total_ganho: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           saldo_disponivel?: number
           saldo_pendente?: number
@@ -472,6 +485,7 @@ export type Database = {
           user_id: string
           valor: number
         }
+        ComputedFields: never
         Insert: {
           chave_pix: string
           created_at?: string
@@ -512,7 +526,10 @@ export type Database = {
         }
         Returns: undefined
       }
-      become_advertiser: { Args: never; Returns: undefined }
+      become_advertiser: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       contest_submission: { Args: { _sub_id: string }; Returns: undefined }
       create_campaign: {
         Args: {
@@ -539,7 +556,10 @@ export type Database = {
       }
       level_of: { Args: { _aprovadas: number }; Returns: number }
       mock_deposit: { Args: { _valor: number }; Returns: undefined }
-      release_my_pending: { Args: never; Returns: undefined }
+      release_my_pending: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       request_withdrawal: {
         Args: { _chave: string; _tipo: string; _valor: number }
         Returns: undefined
