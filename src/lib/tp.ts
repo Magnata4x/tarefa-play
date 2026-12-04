@@ -29,6 +29,16 @@ export const NETWORKS: Record<string, { label: string; emoji: string }> = {
   site: { label: "Site", emoji: "🌐" },
 };
 
+const LOGIN_URLS: Record<string, string> = {
+  instagram: "https://www.instagram.com/accounts/login/",
+  tiktok: "https://www.tiktok.com/login",
+  youtube: "https://accounts.google.com/ServiceLogin?service=youtube",
+  facebook: "https://www.facebook.com/login",
+  x: "https://x.com/login",
+  kwai: "https://www.kwai.com/",
+};
+export const socialLoginUrl = (rede: string) => LOGIN_URLS[rede] ?? "https://www.google.com/";
+
 export const TASK_TYPES: Record<string, string> = {
   assistir: "Assistir vídeo",
   visitar: "Visitar site",
