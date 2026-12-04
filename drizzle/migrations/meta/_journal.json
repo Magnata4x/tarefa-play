@@ -43,6 +43,13 @@
       "when": 1794050000001,
       "tag": "0005_f05_authenticated_rpc_acl_and_task_limit",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796351660122,
+      "tag": "0006_restrict_platform_settings_read",
+      "breakpoints": true
     }
   ]
 }
