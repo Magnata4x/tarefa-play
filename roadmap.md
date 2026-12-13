@@ -1,5 +1,6 @@
 # Tarefa-Play continuation
 
+- [x] Add guided Instagram task simulation with all publication controls and task-specific prevalidation; four focused tests plus signed-in desktop/mobile checks passed.
 - [x] Implement advertiser campaign creation/status controls and ADM campaign/submission/withdrawal review using existing authenticated operations; 9 focused tests passed. No database changes or deposits enabled.
 - [ ] Verify saved campaigns, approvals and withdrawals end-to-end with real role accounts. Blocked: Lovable Cloud database/auth is paused. Signed-out desktop/mobile access checks passed, but signed-in panels remain unverified.
 

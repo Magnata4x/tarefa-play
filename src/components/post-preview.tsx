@@ -240,7 +240,7 @@ export function PostPreview({ campaign, onChange }: { campaign: Campaign; onChan
         </div>
 
         <div className="space-y-1.5 px-3 py-2 text-[12px] leading-[1.35]">
-          <p className="font-semibold">{isInstagram ? `Curtido por você e outras ${Math.max(0, likes - 1).toLocaleString("pt-BR")} pessoas` : `${likes.toLocaleString("pt-BR")} curtidas`}</p>
+          <p className="font-semibold">{isInstagram && a.curtir ? `Curtido por você e outras ${Math.max(0, likes - 1).toLocaleString("pt-BR")} pessoas` : `${likes.toLocaleString("pt-BR")} curtidas`}</p>
           <p className={expanded ? "" : "line-clamp-2"}><b>{handle}</b> {campaign.descricao}</p>
           {isInstagram && <button type="button" className="text-ig-muted" onClick={() => setExpanded(!expanded)}>{expanded ? "menos" : "mais"}</button>}
           {isInstagram && <button type="button" className="block text-left text-ig-muted" onClick={() => { setPanel(panel === "comentar" ? null : "comentar"); setGuide("comentar"); }}>Ver todos os {comments} comentários</button>}

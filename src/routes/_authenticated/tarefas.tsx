@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useMatchRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { workspaceQuery } from "@/lib/workspace";
@@ -13,6 +13,8 @@ export const Route = createFileRoute("/_authenticated/tarefas")({
 });
 function Tasks() {
   const { data } = useSuspenseQuery(workspaceQuery); const search = Route.useSearch(); const navigate = Route.useNavigate();
+  const matchRoute = useMatchRoute(); const isTaskDetail = Boolean(matchRoute({ to: "/tarefas/$id" }));
+  if (isTaskDetail) return <Outlet />;
   const mine = data.submissions.filter(s => s.user_id === data.userId);
   const tasks = data.campaigns.filter(c => c.status === "ativa" && c.advertiser_id !== data.userId && c.vagas_restantes > 0 && !mine.some(s => s.campaign_id === c.id) && (!search.rede || c.rede === search.rede) && (!search.tipo || c.tipo_tarefa === search.tipo) && (!search.q || c.titulo.toLowerCase().includes(search.q.toLowerCase()))).sort((a,b) => search.sort === "valor" ? Number(b.recompensa_usuario)-Number(a.recompensa_usuario) : search.sort === "tempo" ? a.tempo_minimo_seg-b.tempo_minimo_seg : b.created_at.localeCompare(a.created_at));
   const update = (key: keyof typeof search, value: string) => navigate({ search: prev => ({ ...prev, [key]: value || undefined }), replace: true });
