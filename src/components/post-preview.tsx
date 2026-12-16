@@ -21,6 +21,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import { NETWORKS } from "@/lib/tp";
+import trainingPublication from "@/assets/tarefa-play-publication.png.asset.json";
 
 type Campaign = { titulo: string; descricao: string | null; rede: string; tipo_tarefa: string; url_alvo: string };
 export type PreActions = { curtir: boolean; comentar: boolean; compartilhar: boolean; marcar: boolean; seguir: boolean; salvar: boolean };
@@ -162,6 +163,7 @@ export function PostPreview({ campaign, onChange }: { campaign: Campaign; onChan
             <div>
               <h3 className="font-display text-base font-bold">Treino guiado do Instagram</h3>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">Aprenda onde fica cada recurso e pratique antes de executar a tarefa real.</p>
+              <p className="mt-2 text-xs leading-5 text-muted-foreground">Arte de exemplo Tarefa Play para treinamento. Não é a publicação real da campanha e não gera recompensa.</p>
             </div>
           </div>
           <div className="mt-4 flex items-center gap-3" aria-label={`${progress.done} de ${progress.total} ações praticadas`}>
@@ -215,8 +217,8 @@ export function PostPreview({ campaign, onChange }: { campaign: Campaign; onChan
           </div>
         )}
 
-        <div className={`relative flex ${isInstagram ? "aspect-[4/5]" : "aspect-square"} items-center justify-center overflow-hidden bg-gradient-to-br from-ig-media-from via-ig-media-via to-ig-media-to p-7 text-center`} onDoubleClick={() => { if (!a.curtir) toggle("curtir"); }}>
-          <p className="font-display text-3xl font-extrabold text-ig-overlay-foreground drop-shadow">{campaign.titulo}</p>
+        <div className={`relative flex ${isInstagram ? "aspect-[855/816]" : "aspect-square p-7"} items-center justify-center overflow-hidden bg-gradient-to-br from-ig-media-from via-ig-media-via to-ig-media-to text-center`} onDoubleClick={() => { if (!a.curtir) toggle("curtir"); }}>
+          {isInstagram ? <img src={trainingPublication.url} alt="Publicação de exemplo Tarefa Play para treinamento no Instagram" width={855} height={816} loading="lazy" className="block h-auto w-full" /> : <p className="font-display text-3xl font-extrabold text-ig-overlay-foreground drop-shadow">{campaign.titulo}</p>}
           {campaign.tipo_tarefa === "assistir" && <Play className="absolute size-14 fill-ig-overlay-foreground/80 text-ig-overlay-foreground/80" />}
           {isInstagram && (
             <>
